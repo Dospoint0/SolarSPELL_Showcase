@@ -13,7 +13,7 @@ async function check(page, url) {
     .getByRole("dialog")
     .getByRole("button", { name: "Add category" })
     .click();
-  await page.getByLabel("Audience", { exact: true }).click();
+  await page.getByRole("combobox", { name: "Audience", exact: true }).click();
   await page.getByRole("option", { name: "Students", exact: true }).click();
   assert.equal(
     await page.locator("#result-count").textContent(),
