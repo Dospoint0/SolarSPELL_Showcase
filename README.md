@@ -1,5 +1,7 @@
 # Schema Press
 
+[Open the live showcase](https://dospoint0.github.io/SolarSPELL_Showcase/)
+
 An interactive engineering case study of Naif Lohani’s search work on the SolarSPELL digital library. Open **Schema Press.html** directly in a modern browser. It includes all fonts, code, and the SQLite engine, and works offline.
 
 ## Try the change

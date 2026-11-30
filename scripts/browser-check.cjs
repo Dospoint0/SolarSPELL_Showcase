@@ -1,0 +1,78 @@
+// Run against the static site over HTTP. GitHub's Ubuntu runner provides Chrome.
+const { chromium } = require("playwright-core");
+const assert = require("node:assert/strict");
+const { pathToFileURL } = require("node:url");
+const path = require("node:path");
+
+async function check(page, url) {
+  await page.goto(url);
+  await page.waitForSelector("#engine.ready");
+  await page.getByRole("link", { name: "Run the simulator" }).click();
+  await page.getByRole("button", { name: "Add category", exact: true }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Add category" })
+    .click();
+  await page.getByLabel("Audience", { exact: true }).click();
+  await page.getByRole("option", { name: "Students", exact: true }).click();
+  assert.equal(
+    await page.locator("#result-count").textContent(),
+    "4 of 8 sample records",
+  );
+  await page.getByRole("button", { name: "Hard-coded" }).click();
+  assert.match(
+    await page.locator("#readout").textContent(),
+    /1 missing, 0 obsolete/,
+  );
+  await page.getByRole("button", { name: "Edit Language" }).click();
+  await page.getByLabel("Category name").fill("Locale");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  assert.match(
+    await page.locator("#readout").textContent(),
+    /2 missing, 1 obsolete/,
+  );
+  await page.getByRole("button", { name: "Edit Locale" }).click();
+  await page.getByRole("button", { name: "Remove category" }).click();
+  await page.getByRole("button", { name: "Reset" }).click();
+  assert.equal(await page.locator("#filter-count").textContent(), "3 filters");
+  await page.getByRole("button", { name: "Collapse layers" }).click();
+  await page.getByRole("button", { name: "Explode layers" }).waitFor();
+  await page.getByRole("link", { name: "2cc4de4", exact: true }).click();
+  assert.equal(
+    await page.locator("#c-2cc4de4").evaluate((el) => el.open),
+    true,
+  );
+  assert.equal(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+    true,
+  );
+}
+
+(async () => {
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: "reduce",
+    });
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await check(page, "http://127.0.0.1:8000/site/");
+    await page.setViewportSize({ width: 375, height: 812 });
+    await check(
+      page,
+      pathToFileURL(path.resolve(__dirname, "../Schema Press.html")).href,
+    );
+    assert.deepEqual(errors, []);
+    console.log(
+      "Desktop Pages route and mobile offline file passed in Chrome.",
+    );
+  } finally {
+    await browser.close();
+  }
+})().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
