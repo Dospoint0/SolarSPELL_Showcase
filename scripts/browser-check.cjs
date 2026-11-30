@@ -43,10 +43,7 @@ async function check(page, url) {
   await page.getByRole("button", { name: "Collapse layers" }).click();
   await page.getByRole("button", { name: "Explode layers" }).waitFor();
   await page.getByRole("link", { name: "2cc4de4", exact: true }).click();
-  assert.equal(
-    await page.locator("#c-2cc4de4").evaluate((el) => el.open),
-    true,
-  );
+  await page.locator("#c-2cc4de4[open]").waitFor();
   assert.equal(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
