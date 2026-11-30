@@ -86,6 +86,7 @@ function render() {
         results();
       },
     });
+    select.setAttribute("aria-hidden", "true");
     controls.push(widget);
   });
   if (!visible.length)

@@ -562,8 +562,11 @@ dialog label {
 .ts-control .item {
   overflow-wrap: anywhere;
 }
-.ts-wrapper.has-items:not(.input-active) .ts-control input {
-  max-width: 1px;
+.ts-wrapper.input-hidden .ts-control input {
+  opacity: 0;
+  position: absolute;
+  width: 1px;
+  pointer-events: none;
 }
 .ts-hidden-accessible,
 .sr,
@@ -1059,6 +1062,7 @@ function render() {
         results();
       },
     });
+    select.setAttribute("aria-hidden", "true");
     controls.push(widget);
   });
   if (!visible.length)

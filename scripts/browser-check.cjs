@@ -13,8 +13,13 @@ async function check(page, url) {
     .getByRole("dialog")
     .getByRole("button", { name: "Add category" })
     .click();
-  await page.getByRole("combobox", { name: "Audience", exact: true }).click();
-  await page.getByRole("option", { name: "Students", exact: true }).click();
+  const audience = page
+    .locator(".filter")
+    .filter({ has: page.getByText("Audience", { exact: true }) });
+  await audience.locator(".ts-control").click();
+  const combo = audience.getByRole("combobox");
+  await combo.fill("Stud");
+  await audience.locator(".ts-dropdown [data-value='Students']").click();
   assert.equal(
     await page.locator("#result-count").textContent(),
     "4 of 8 sample records",
