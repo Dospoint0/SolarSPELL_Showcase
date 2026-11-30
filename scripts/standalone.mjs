@@ -26,6 +26,14 @@ html = html.replace(
   (_, file) =>
     '<script src="' + uri(file, "text/javascript") + '" defer></script>',
 );
+html = html.replace(
+  '"solarspell-icon.png"',
+  '"' + uri("solarspell-icon.png", "image/png") + '"',
+);
+html = html.replace(
+  '<script src="theme.js"></script>',
+  () => "<script>" + read("theme.js") + "</script>",
+);
 let app = read("app.mjs").replace(
   /from (['"])(\.\/[^'"]+\.mjs)\1/g,
   (_, quote, path) => 'from "' + uri(path, "text/javascript") + '"',
@@ -49,6 +57,6 @@ html = html.replace(
     licenses.join("\n\n") +
     "</script></body>",
 );
-const output = new URL("../Schema Press.html", import.meta.url);
+const output = new URL("../SolarSPELL Portfolio.html", import.meta.url);
 writeFileSync(output, html);
 console.log("Created " + output.pathname);

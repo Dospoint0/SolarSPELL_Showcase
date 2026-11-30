@@ -1,4 +1,4 @@
-name: Publish Schema Press
+name: Publish SolarSPELL portfolio
 on:
   push:
     branches: [main]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: publish-schema-press
+  group: publish-solarspell-portfolio
   cancel-in-progress: false
 jobs:
   check:
@@ -43,7 +43,7 @@ jobs:
       - name: Verify the public release
         run: |
           for attempt in {1..30}; do
-            if curl --fail --silent --show-error --max-time 12 "https://dospoint0.github.io/SolarSPELL_Showcase/app.mjs?release=$GITHUB_SHA" -o "$RUNNER_TEMP/live-app.mjs" && cmp -s site/app.mjs "$RUNNER_TEMP/live-app.mjs"; then
+            if curl --fail --silent --show-error --max-time 12 "https://dospoint0.github.io/SolarSPELL_Showcase/?release=$GITHUB_SHA&attempt=$attempt" -o "$RUNNER_TEMP/live-index.html" && cmp -s site/index.html "$RUNNER_TEMP/live-index.html"; then
               exit 0
             fi
             sleep 6

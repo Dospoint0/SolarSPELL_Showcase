@@ -116,12 +116,12 @@ export function drawSchematic() {
   }
   function label(g, y, anchor, tag, title) {
     const tx = 405;
-    line(g, [anchor, [377, y], [tx - 8, y]], "#59644f", 0.8);
+    line(g, [anchor, [377, y], [tx - 8, y]], "var(--muted)", 0.8);
     ellipse(g, anchor[0], anchor[1], 2.4, 2.4, ink, ink, 0.5);
     g.append("text")
       .attr("x", tx)
       .attr("y", y - 2)
-      .attr("fill", "#616a59")
+      .attr("fill", "var(--muted)")
       .attr("font-family", "monospace")
       .attr("font-size", 10)
       .attr("letter-spacing", 1)
@@ -129,7 +129,7 @@ export function drawSchematic() {
     g.append("text")
       .attr("x", tx)
       .attr("y", y + 15)
-      .attr("fill", ink)
+      .attr("fill", "var(--ink)")
       .attr("font-family", "Inter, sans-serif")
       .attr("font-size", 14)
       .attr("font-weight", 550)

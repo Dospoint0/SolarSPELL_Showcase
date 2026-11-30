@@ -5,7 +5,51 @@ const { pathToFileURL } = require("node:url");
 const path = require("node:path");
 
 async function check(page, url) {
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto(url);
+  const theme = page.getByRole("combobox", { name: "Theme" });
+  const background = () =>
+    page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor);
+  assert.equal(await theme.inputValue(), "system");
+  const dark = await background();
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.waitForFunction(
+    () => document.documentElement.style.colorScheme === "light",
+  );
+  const light = await background();
+  assert.notEqual(dark, light);
+  await theme.selectOption("dark");
+  await page.reload();
+  assert.equal(await theme.inputValue(), "dark");
+  assert.equal(await background(), dark);
+  await theme.selectOption("light");
+  assert.equal(await background(), light);
+  await theme.selectOption("system");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.waitForFunction(
+    () => document.documentElement.style.colorScheme === "dark",
+  );
+  const mast = page.getByRole("banner");
+  assert.equal(
+    await mast.getByRole("link", { name: "Naif Lohani" }).getAttribute("href"),
+    "https://naiflohani.com/",
+  );
+  const organization = mast.getByRole("link", { name: "SolarSPELL website" });
+  assert.equal(
+    await organization.getAttribute("href"),
+    "https://solarspell.org/",
+  );
+  assert.ok(await organization.isVisible());
+  assert.ok(
+    await organization
+      .locator("img")
+      .evaluate((img) => img.complete && img.naturalWidth > 0),
+  );
+  await page
+    .getByRole("navigation", { name: "Explore my contributions" })
+    .getByRole("link", { name: /Reader experience/ })
+    .click();
+  await page.locator("#reader:target").waitFor();
   await page.waitForSelector("#engine.ready");
   await page.getByRole("link", { name: "Run the simulator" }).click();
   await page.getByRole("button", { name: "Add category", exact: true }).click();
@@ -65,7 +109,8 @@ async function check(page, url) {
     await page.setViewportSize({ width: 375, height: 812 });
     await check(
       page,
-      pathToFileURL(path.resolve(__dirname, "../Schema Press.html")).href,
+      pathToFileURL(path.resolve(__dirname, "../SolarSPELL Portfolio.html"))
+        .href,
     );
     assert.deepEqual(errors, []);
     console.log(

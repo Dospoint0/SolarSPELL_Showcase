@@ -2,24 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f6ef"><meta name="description" content="An interactive case study of Naif Lohani’s metadata-driven search for the SolarSPELL digital library.">
-<title>Schema Press — Search, in sync.</title>
-<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#f8f7f1"><meta name="description" content="Naif Lohani’s internship portfolio for the SolarSPELL offline digital library. Explore contributions to search, the reader experience, and usage logging.">
+<title>Naif Lohani · My work at SolarSPELL</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
 <script src="vendor/d3.min.js" defer></script><script src="vendor/sql-wasm.js" defer></script><script src="vendor/tom-select.complete.min.js" defer></script>
 <script type="module" src="app.mjs"></script>
 </head>
 <body id="top">
-<a class="skip" href="#workbench">Skip to workbench</a>
-<header class="mast"><div class="wrap bar"><a class="brand" href="#top"><img src="mark.svg" width="35" height="35" alt="">Schema Press</a><nav aria-label="Case study"><a href="#workbench">Workbench</a><a href="#notes">Field notes</a><a href="#history">Commit log</a></nav><a class="byline" href="https://github.com/Dospoint0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>Naif Lohani</a></div></header>
+<a class="skip" href="#contributions">Skip to contributions</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="https://naiflohani.com/">Naif Lohani</a>
+    <nav aria-label="Portfolio"><a href="#contributions">Contributions</a><a href="#history">Commit log</a></nav>
+    <div class="mast-tools">
+      <label class="theme-picker"><span>Theme</span>
+        <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+      </label>
+      <a class="organization" href="https://solarspell.org/" aria-label="SolarSPELL website" title="SolarSPELL website"><img src="solarspell-icon.png" width="29" height="32" alt=""></a>
+    </div>
+  </div>
+</header>
 <main>
-<section class="hero wrap" aria-labelledby="title">
-<div class="hero-copy"><p class="eyebrow"><span class="dash"></span> SolarSPELL engineering case study</p><h1 id="title">Search,<br><em>in sync.</em></h1>
-<p class="lede">I rebuilt SolarSPELL’s search filters so the database defines the form. Change a metadata category and the search page follows.</p>
+<section id="contributions" class="portfolio wrap" aria-labelledby="title">
+  <div><p class="eyebrow"><span class="dash"></span>Internship portfolio</p>
+    <h1 id="title">My work at<br> <em>SolarSPELL.</em></h1>
+    <p class="lede">I worked on SolarSPELL’s offline digital library, from helping readers find resources to giving the team a clearer picture of how the library is used.</p>
+  </div>
+  <nav class="contribution-index" aria-label="Explore my contributions">
+    <h2 class="small">Contributions</h2>
+    <a href="#search"><strong>Search &amp; discovery</strong><span>Metadata-driven filters and result ranking</span></a>
+    <a href="#reader"><strong>Reader experience</strong><span>Searchable menus and persistent selections</span></a>
+    <a href="#logging"><strong>Usage logging</strong><span>Recording activity as the library changes</span></a>
+  </nav>
+</section>
+<section class="project" id="search" aria-labelledby="search-heading"><div class="hero wrap">
+<div class="hero-copy"><p class="eyebrow"><span class="dash"></span>Search &amp; discovery</p><h2 id="search-heading">Search that follows<br>the catalog<span>.</span></h2>
+<p class="lede">I replaced ten hand-written dropdown declarations with one template loop. When a librarian adds a metadata category, readers can use it on their next search.</p>
 <div class="hero-links"><a class="button primary" href="#workbench"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 3 11 7-11 7z"/></svg>Run the simulator</a><a class="underlink" href="#notes">Read field notes</a></div>
 </div>
-<figure class="plate"><div class="plate-head small"><span><i class="crosshair"></i> System schematic</span><span>ISO / A</span></div>
+<figure class="plate"><div class="plate-head small"><span><i class="crosshair"></i> Search implementation</span></div>
 <svg class="machine" id="machine" viewBox="0 0 560 332" role="img" aria-label="Exploded schematic of the SQLite catalog, Rust discovery layer and rendered search filters"></svg>
-<figcaption><span class="caption"><i class="orange-square"></i>Filter assembly</span><button id="assembly" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6-4 6 4m-12 6 6 4 6-4M10 3v5m0 9v-5"/></svg><span>Collapse layers</span></button></figcaption></figure>
+<figcaption><span class="caption"><i class="orange-square"></i>Filter assembly</span><button id="assembly" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6-4 6 4m-12 6 6 4 6-4M10 3v5m0 9v-5"/></svg><span>Collapse layers</span></button></figcaption></figure></div>
 </section>
 <section class="bench-section section" id="workbench"><div class="wrap"><div class="section-head"><div><p class="eyebrow"><span class="dash"></span>Interactive experiment</p><h2>The filter workbench<span>.</span></h2></div><p>Change the catalog. Compare the search forms that each implementation produces.</p></div>
 <div class="workbench">
@@ -39,10 +64,12 @@ SELECT DISTINCT meta_name FROM metadata
 WHERE type_name = ?1
 ORDER BY meta_name COLLATE NOCASE;</code></pre></div></details>
 </div></div></section>
-<section class="section wrap notes" id="notes"><div class="section-head"><div><p class="eyebrow"><span class="dash"></span>Engineering field notes</p><h2>Inside the change<span>.</span></h2></div><p>Three decisions that connect the database, the request handler, and the search experience.</p></div>
-<div class="note-grid"><article><div class="note-icon" aria-hidden="true">▤</div><p class="small">Data modeling</p><h3>Ten declarations, one loop</h3><p>The old template declared ten dropdowns, including four placeholders. I replaced them with one Askama loop over the categories Rust reads from SQLite. Adding a category now takes zero template edits.</p><a href="#c-2cc4de4">2cc4de4</a></article>
-<article><div class="note-icon" aria-hidden="true">⌕</div><p class="small">Query design</p><h3>Filters that compose</h3><p>I collected variable filter keys into a map and bound the selected values in SQLite queries. Exact titles rank first, followed by prefixes and full-text matches. A filter can also run on its own.</p><a href="#c-0017f60">0017f60</a> <a href="#c-f6ffedd">f6ffedd</a></article>
-<article><div class="note-icon" aria-hidden="true">≋</div><p class="small">Schema evolution</p><h3>Logging that adapts</h3><p>I carried the same idea into usage logging. On startup, Rust checks the log table for missing metadata columns and adds them. Search requests send their logging work to a blocking task.</p><a href="#c-6d46631">6d46631</a></article></div></section>
+<section class="section wrap notes" id="notes"><div class="section-head"><div><p class="eyebrow"><span class="dash"></span>Engineering field notes</p><h2>Inside the work<span>.</span></h2></div></div>
+<div class="note-grid">
+<article><p class="small">Search &amp; discovery</p><h3>Finding the right resource</h3><p>I ranked exact title matches first, followed by title prefixes and full-text hits. Readers can also narrow a collection by metadata with an empty search field.</p><a href="#c-0017f60">0017f60</a> <a href="#c-f6ffedd">f6ffedd</a> <a href="#c-2cc4de4">2cc4de4</a></article>
+<article id="reader"><p class="small">Reader experience</p><h3>Keeping your place</h3><p>A reader can type to find a value in a long dropdown. I also carried selected filters into pagination links and reopened the advanced controls on the next visit to a filtered URL.</p><a href="#c-e304eeb">e304eeb</a> <a href="#c-8d30964">8d30964</a> <a href="#c-b9447e0">b9447e0</a></article>
+<article id="logging"><p class="small">Usage logging</p><h3>Recording library activity</h3><p>I moved search-event writes into a background task and consolidated usage logging into one module. At startup, the logger checks the table and adds columns for new metadata categories.</p><a href="#c-76ec3cc">76ec3cc</a> <a href="#c-6d46631">6d46631</a></article>
+</div></section>
 <section class="section history" id="history"><div class="wrap"><div class="section-head"><div><p class="eyebrow"><span class="dash"></span>Repository history</p><h2>The commit log<span>.</span></h2></div><p>All 11 commits authored as Dospoint0 on <code>naifs_branch</code>, from advanced search to adaptive logging.</p></div><div id="ledger">
 <details class="commit" id="c-c8612a5"><summary><time datetime="2025-10-24">2025-10-24</time><span class="commit-name">Moved pagination into Rust</span><span class="hash">c8612a5</span></summary><p>Built the advanced search handler and calculated page boundaries on the server, so the template receives the current page, neighboring pages, and total.</p></details>
 <details class="commit" id="c-2cc4de4"><summary><time datetime="2025-12-05">2025-12-05</time><span class="commit-name">Generated filters from metadata</span><span class="hash">2cc4de4</span></summary><p>Replaced individually written search controls with a category loop. The Rust handler discovers category names and distinct values in SQLite, then passes each pair to Askama.</p></details>
@@ -57,6 +84,6 @@ ORDER BY meta_name COLLATE NOCASE;</code></pre></div></details>
 <details class="commit" id="c-6d46631"><summary><time datetime="2026-09-23">2026-09-23</time><span class="commit-name">Generalized usage logging</span><span class="hash">6d46631</span></summary><p>Consolidated logging into one module. Startup discovers metadata, normalizes column names, and extends the usage table for new categories.</p></details>
 </div></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="27" height="27">Schema Press</a><span>SolarSPELL internship · Naif Lohani</span><a href="#top">Back to top</a></footer>
+<footer class="wrap"><a class="brand" href="https://naiflohani.com/">Naif Lohani</a><span>SolarSPELL internship portfolio</span><a href="#top">Back to top</a></footer>
 <dialog id="editor" aria-labelledby="dialog-title"><form id="category-form"><div class="panel-head"><span class="small">Metadata catalog</span><button class="icon-btn" type="button" id="close" aria-label="Close dialog">×</button></div><h3 id="dialog-title">Add category</h3><label for="name">Category name</label><input id="name" required maxlength="60" autocomplete="off"><label for="values">Values <small>One per line</small></label><textarea id="values" rows="4" maxlength="1600"></textarea><p id="form-error" role="alert"></p><div class="dialog-actions"><button type="button" class="plain danger" id="remove">Remove category</button><button type="submit" class="button primary" id="save">Add category</button></div></form></dialog>
 </body></html>

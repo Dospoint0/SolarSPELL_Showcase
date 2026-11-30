@@ -1,8 +1,10 @@
-# Schema Press
+# Naif Lohani · My work at SolarSPELL
 
 [Open the live showcase](https://dospoint0.github.io/SolarSPELL_Showcase/)
 
-An interactive engineering case study of Naif Lohani’s search work on the SolarSPELL digital library. Open **Schema Press.html** directly in a modern browser. It includes all fonts, code, and the SQLite engine, and works offline.
+An internship portfolio covering search and discovery, reader experience, and usage logging for the SolarSPELL offline digital library. The contribution index links to each feature or engineering note. Add future contributions to this index and give each corresponding section a unique anchor in `site/index.html`.
+
+The theme picker follows the device by default and remembers an explicit light or dark choice when browser storage is available. Open **SolarSPELL Portfolio.html** directly in a modern browser. It includes all fonts, code, and the SQLite engine, and works offline.
 
 ## Try the change
 
@@ -20,7 +22,7 @@ Sample records have predefined example tags for Format, Language, Subject, and A
 
 ## Source and local development
 
-The source of the exhibit is in `site/`. D3 plots and animates the mechanical schematic, Tom Select provides searchable controls, and sql.js runs SQLite. The illustration, layout, and mark are drawn in code. All runtime assets are vendored. Third-party licenses are in `site/vendor/`.
+The source of the exhibit is in `site/`. D3 plots and animates the mechanical schematic, Tom Select provides searchable controls, and sql.js runs SQLite. The organization icon comes from the project’s existing `static/assets/images/logo_full.png`. The schematic and author monogram are drawn in code. All runtime assets are vendored. Third-party licenses are in `site/vendor/`.
 
 Run these commands from the project directory:
 
@@ -37,7 +39,7 @@ node scripts/standalone.mjs
 
 ## GitHub Pages
 
-The repository publishes from the root of its `gh-pages` branch. Push edits to `main`. The included workflow checks the SQLite behavior, exercises both editions in Chrome, and publishes the tested `site/` tree to `gh-pages`. It then requests a Pages build and checks the public JavaScript against the checkout. You can also launch the workflow from the Actions tab. Relative asset URLs support project Pages paths.
+The repository publishes from the root of its `gh-pages` branch. Push edits to `main`. The included workflow checks the SQLite behavior, exercises both editions in Chrome, and publishes the tested `site/` tree to `gh-pages`. It then requests a Pages build and checks the published homepage against the checkout. You can also launch the workflow from the Actions tab. Relative asset URLs support project Pages paths.
 
 ## Provenance
 
