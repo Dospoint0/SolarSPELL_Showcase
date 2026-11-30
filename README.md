@@ -37,7 +37,7 @@ node scripts/standalone.mjs
 
 ## GitHub Pages
 
-Push this project to the main branch of a GitHub repository and choose **Settings → Pages → Build and deployment → GitHub Actions**. The included workflow checks the catalog behavior and publishes only `site/`. You can also launch it manually from the Actions tab. Relative asset URLs support project Pages paths.
+The repository publishes from the root of its `gh-pages` branch. Push edits to `main`. The included workflow checks the SQLite behavior, exercises both editions in Chrome, and publishes the tested `site/` tree to `gh-pages`. It then requests a Pages build and checks the public JavaScript against the checkout. You can also launch the workflow from the Actions tab. Relative asset URLs support project Pages paths.
 
 ## Provenance
 

@@ -6,10 +6,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: github-pages
+  group: publish-schema-press
   cancel-in-progress: false
 jobs:
-  package:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -19,20 +19,33 @@ jobs:
           npm install --no-save --no-package-lock playwright-core@1.56.1
           python3 -m http.server 8000 --bind 127.0.0.1 &
           node scripts/browser-check.cjs
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: site
-  deploy:
-    needs: package
+  publish:
     runs-on: ubuntu-latest
+    needs: check
     permissions:
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v6
+      - name: Publish the tested site directory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin gh-pages
+          site_tree=$(git rev-parse HEAD:site)
+          if [ "$site_tree" != "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            release_commit=$(git commit-tree "$site_tree" -p FETCH_HEAD -m "Publish site from $GITHUB_SHA")
+            git push origin "$release_commit:refs/heads/gh-pages"
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify the public release
+        run: |
+          for attempt in {1..30}; do
+            if curl --fail --silent --show-error --max-time 12 "https://dospoint0.github.io/SolarSPELL_Showcase/app.mjs?release=$GITHUB_SHA" -o "$RUNNER_TEMP/live-app.mjs" && cmp -s site/app.mjs "$RUNNER_TEMP/live-app.mjs"; then
+              exit 0
+            fi
+            sleep 6
+          done
+          exit 1
